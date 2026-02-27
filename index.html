@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2 Years Anniversary 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    color: white;
+    overflow-x: hidden;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffdde1, #fbc2eb);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    padding: 30px;
+}
+
+button {
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4d88;
+    color: white;
+    margin-top: 20px;
+}
+
+input {
+    padding: 10px;
+    border-radius: 15px;
+    border: none;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0); opacity: 1;}
+    100% {transform: translateY(-100vh); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="app"></div>
+
+<script>
+const startDate = new Date("2024-10-25");
+const today = new Date();
+const totalDays = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
+
+let score = 0;
+let questionIndex = 0;
+
+const questions = [
+    ["Tanggal jadian kita?", "25 Oktober 2024"],
+    ["Siapa yang nembak duluan?", "Aku"],
+    ["Panggilan kesayangan?", "Sayang"],
+    ["Tempat first date?", "Cafe"],
+    ["Warna favorit kamu?", "Pink"],
+    ["Siapa paling posesif?", "Aku"],
+    ["Siapa paling sabar?", "Kamu"],
+    ["Kalau berantem siapa duluan minta maaf?", "Aku"],
+    ["Siapa paling kangenan?", "Aku"],
+    ["Mau sama aku sampai kapan?", "Selamanya"]
+];
+
+const app = document.getElementById("app");
+
+function playSound(freq, duration){
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = audioCtx.createOscillator();
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    oscillator.connect(audioCtx.destination);
+    oscillator.start();
+    setTimeout(() => oscillator.stop(), duration);
+}
+
+function startScreen(){
+    app.innerHTML = `
+        <h1>💖 HAPPY 2 YEARS 💖</h1>
+        <h2>Sudah bersama selama ${totalDays} hari 💕</h2>
+        <button onclick="startQuiz()">Mulai Quiz 💌</button>
+    `;
+}
+
+function startQuiz(){
+    playSound(600,150);
+    showQuestion();
+}
+
+function showQuestion(){
+    if(questionIndex < questions.length){
+        app.innerHTML = `
+            <h2>${questions[questionIndex][0]}</h2>
+            <input id="answer" placeholder="Jawaban kamu...">
+            <br>
+            <button onclick="checkAnswer()">Kirim 💌</button>
+        `;
+    } else {
+        showResult();
+    }
+}
+
+function checkAnswer(){
+    const userAnswer = document.getElementById("answer").value;
+    if(userAnswer.toLowerCase() === questions[questionIndex][1].toLowerCase()){
+        score += 10;
+        playSound(900,200);
+        alert("Benar 💕");
+    } else {
+        playSound(300,400);
+        alert("Salah 😅 Jawaban: " + questions[questionIndex][1]);
+    }
+    questionIndex++;
+    showQuestion();
+}
+
+function showResult(){
+    if(score === 100){
+        playSound(1200,300);
+        setTimeout(()=>playSound(1500,300),300);
+        setTimeout(()=>playSound(1800,500),600);
+        launchConfetti();
+        app.innerHTML = `
+            <h1>🎉 PERFECT SCORE 💖</h1>
+            <h2>Kamu pasangan terbaik!</h2>
+        `;
+    } else {
+        app.innerHTML = `
+            <h1>Skor kamu: ${score}/100</h1>
+            <h2>Tetap sayang kok 💕</h2>
+        `;
+    }
+}
+
+function launchConfetti(){
+    for(let i=0;i<100;i++){
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.animationDuration = (Math.random()*3+2)+"s";
+        heart.innerHTML = "💖";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),5000);
+    }
+}
+
+startScreen();
+</script>
+
+</body>
+</html>
